@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense & Budget Visualizer - Zeni Jamir</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="main-title">💰 Expense & Budget Visualizer</h1>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark/light mode">🌙 Dark Mode</button>
+        </header>
+
+        <!-- Balance Card -->
+        <div class="balance-card">
+            <p class="balance-label">TOTAL SPENDING</p>
+            <h2 id="total-balance">$0.00</h2>
+            <p class="limit-note" id="limit-note"></p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav" role="tablist">
+            <button class="tab-btn active" data-tab="transactions" role="tab" aria-selected="true">Transactions</button>
+            <button class="tab-btn" data-tab="monthly" role="tab" aria-selected="false">Monthly Summary</button>
+        </nav>
+
+        <!-- ===== TAB: TRANSACTIONS ===== -->
+        <div id="tab-transactions" class="tab-content active">
+
+            <!-- Add Transaction Form -->
+            <div class="card">
+                <h3>Add Transaction</h3>
+                <form id="expense-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-name">Item Name</label>
+                            <input type="text" id="item-name" placeholder="e.g., Coffee" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">Amount ($)</label>
+                            <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-category">Add Custom Category</label>
+                            <div class="input-row">
+                                <input type="text" id="new-category" placeholder="e.g., Healthcare">
+                                <button type="button" id="add-category-btn" class="btn-secondary">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" id="add-btn">Add Transaction</button>
+                </form>
+            </div>
+
+            <!-- Transactions List + Chart -->
+            <div class="main-content">
+                <div class="card transaction-card">
+                    <div class="list-header">
+                        <h3>Transactions</h3>
+                        <div class="sort-controls">
+                            <label for="sort-options" class="sr-only">Sort by</label>
+                            <select id="sort-options" aria-label="Sort transactions">
+                                <option value="date-new">Newest First</option>
+                                <option value="date-old">Oldest First</option>
+                                <option value="amount-high">Amount: High → Low</option>
+                                <option value="amount-low">Amount: Low → High</option>
+                                <option value="category">Category A–Z</option>
+                            </select>
+                        </div>
+                    </div>
+                    <ul id="transaction-list" aria-label="Transaction list">
+                        <!-- Populated by JS -->
+                    </ul>
+                    <p id="empty-msg" class="empty-msg">No transactions yet. Add one above!</p>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>Spending by Category</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="spending-chart" aria-label="Spending by category pie chart" role="img"></canvas>
+                    </div>
+                    <p id="chart-empty-msg" class="empty-msg">Add transactions to see the chart.</p>
+                </div>
+            </div>
+
+        </div>
+        <!-- ===== END TAB: TRANSACTIONS ===== -->
+
+        <!-- ===== TAB: MONTHLY SUMMARY ===== -->
+        <div id="tab-monthly" class="tab-content">
+            <div class="card">
+                <div class="list-header">
+                    <h3>Monthly Summary</h3>
+                    <select id="month-select" aria-label="Select month">
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div id="monthly-stats" class="monthly-stats">
+                    <!-- Populated by JS -->
+                </div>
+                <div class="chart-wrapper monthly-chart-wrapper">
+                    <canvas id="monthly-chart" aria-label="Monthly spending bar chart" role="img"></canvas>
+                </div>
+                <p id="monthly-empty-msg" class="empty-msg">No data for this month.</p>
+            </div>
+        </div>
+        <!-- ===== END TAB: MONTHLY SUMMARY ===== -->
+
+    </div><!-- /.container -->
+
+    <script src="js/APP.JS"></script>
+</body>
+</html>
